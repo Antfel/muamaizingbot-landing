@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ModeTabs, type Mode } from "@/components/ModeTabs";
 import { Pricing } from "@/components/Pricing";
 import { Reveal } from "@/components/Reveal";
+import { SocialLinks } from "@/components/SocialLinks";
 import { WhatsAppFloat, WhatsAppLink } from "@/components/WhatsAppButton";
 import { getLatestRelease } from "@/lib/release";
 
@@ -208,6 +209,7 @@ export default async function HomePage() {
             <a href="#precios" className="transition hover:text-brass">Precios</a>
             <a href="/manual" className="transition hover:text-brass">Manual</a>
             <a href="#preguntas" className="hidden transition hover:text-brass md:inline">Preguntas</a>
+            <SocialLinks className="hidden sm:flex" iconClassName="h-4 w-4" />
             <a href="#descargar" className="border border-brass/70 px-3 py-1.5 text-brass transition hover:bg-brass hover:text-ink">
               Descargar
             </a>
@@ -449,6 +451,7 @@ export default async function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 text-sm text-mist/70 md:flex-row md:items-center md:justify-between">
           <p className="font-[family-name:var(--font-display)] tracking-wide text-brass/80">MUAmaizingBot</p>
           <a href="/manual" className="transition hover:text-brass">Manual de usuario</a>
+          <SocialLinks />
           <p>www.muamaizingbot.com · No afiliado a Webzen ni a los desarrolladores de MU</p>
         </div>
       </footer>
