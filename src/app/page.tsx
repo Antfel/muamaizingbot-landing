@@ -199,18 +199,18 @@ export default async function HomePage() {
   return (
     <main className="relative bg-ink text-fog">
       <header className="fixed inset-x-0 top-0 z-30 bg-ink/70 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-10">
-          <a href="#" className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-brass uppercase">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-5 md:px-10">
+          <a href="#" className="shrink-0 font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.08em] text-brass uppercase sm:text-sm sm:tracking-[0.18em]">
             MUAmaizingBot
           </a>
-          <nav className="flex items-center gap-5 text-xs tracking-wide text-mist">
+          <nav className="flex items-center gap-3 text-xs tracking-wide text-mist sm:gap-5">
             <a href="#que-hace" className="hidden transition hover:text-brass sm:inline">Qué hace</a>
             <a href="#modos" className="hidden transition hover:text-brass sm:inline">Modos</a>
             <a href="#precios" className="transition hover:text-brass">Precios</a>
             <a href="/manual" className="transition hover:text-brass">Manual</a>
             <a href="#preguntas" className="hidden transition hover:text-brass md:inline">Preguntas</a>
             <SocialLinks className="hidden sm:flex" iconClassName="h-4 w-4" />
-            <a href="#descargar" className="border border-brass/70 px-3 py-1.5 text-brass transition hover:bg-brass hover:text-ink">
+            <a href="#descargar" className="border border-brass/70 px-2.5 py-1.5 sm:px-3 text-brass transition hover:bg-brass hover:text-ink">
               Descargar
             </a>
           </nav>
