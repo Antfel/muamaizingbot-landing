@@ -5,6 +5,7 @@ import { useState } from "react";
 type Period = "mensual" | "trimestral";
 
 type Plan = {
+  id: string;
   name: string;
   sessions: number;
   monthly: number;
@@ -12,13 +13,20 @@ type Plan = {
   popular?: boolean;
 };
 
+/**
+ * PayPal checkout on license-admin (`/comprar?plan=<id>&period=<mensual|trimestral>`). Unset = no
+ * PayPal buttons (keep it unset in production until PayPal is live). Plan ids and prices must
+ * match license-admin `src/lib/plans.ts`, which is what is actually charged (in USD).
+ */
+const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL?.trim() || "";
+
 /** Price list in USDT (base 5 USDT per session a month; quarterly ≈ 15 % off). */
 const PLANS: Plan[] = [
-  { name: "Individual", sessions: 1, monthly: 5, quarterly: 13 },
-  { name: "Dúo", sessions: 2, monthly: 9, quarterly: 23 },
-  { name: "Equipo", sessions: 5, monthly: 20, quarterly: 51, popular: true },
-  { name: "Clan", sessions: 10, monthly: 35, quarterly: 89 },
-  { name: "Guild", sessions: 20, monthly: 60, quarterly: 150 },
+  { id: "individual", name: "Individual", sessions: 1, monthly: 5, quarterly: 13 },
+  { id: "duo", name: "Dúo", sessions: 2, monthly: 9, quarterly: 23 },
+  { id: "equipo", name: "Equipo", sessions: 5, monthly: 20, quarterly: 51, popular: true },
+  { id: "clan", name: "Clan", sessions: 10, monthly: 35, quarterly: 89 },
+  { id: "guild", name: "Guild", sessions: 20, monthly: 60, quarterly: 150 },
 ];
 
 function fmt(n: number): string {
@@ -80,6 +88,16 @@ export function Pricing() {
                     ? "precio base"
                     : `${perSession.toLocaleString("es", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} por sesión`}
               </p>
+              {CHECKOUT_URL && (
+                <div className="mt-auto pt-5">
+                  <a
+                    href={`${CHECKOUT_URL}?plan=${plan.id}&period=${period}`}
+                    className="block bg-[#ffc439] px-3 py-2 text-center text-sm font-semibold text-[#111] transition hover:brightness-95"
+                  >
+                    Pagar con PayPal · {price} USD
+                  </a>
+                </div>
+              )}
             </li>
           );
         })}

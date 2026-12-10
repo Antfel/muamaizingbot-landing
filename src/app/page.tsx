@@ -357,8 +357,14 @@ export default async function HomePage() {
           <Reveal delay={160}>
             <div className="mt-10 grid gap-6 border-t border-[var(--line)] pt-8 md:grid-cols-3">
               <div>
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Pago por Binance</h3>
-                <p className="mt-2 text-sm text-mist">En USDT con Binance Pay. Escríbenos por WhatsApp y te pasamos el ID para pagar; tu licencia se activa al confirmar.</p>
+                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">
+                  {process.env.NEXT_PUBLIC_CHECKOUT_URL ? "PayPal o Binance" : "Pago por Binance"}
+                </h3>
+                <p className="mt-2 text-sm text-mist">
+                  {process.env.NEXT_PUBLIC_CHECKOUT_URL
+                    ? "Con PayPal (cuenta o tarjeta) la clave aparece al instante al pagar. En USDT con Binance Pay, escríbenos por WhatsApp y te pasamos el ID."
+                    : "En USDT con Binance Pay. Escríbenos por WhatsApp y te pasamos el ID para pagar; tu licencia se activa al confirmar."}
+                </p>
               </div>
               <div>
                 <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white">Sube de bloque cuando quieras</h3>
