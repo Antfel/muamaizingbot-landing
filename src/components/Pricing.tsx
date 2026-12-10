@@ -20,7 +20,7 @@ type Plan = {
  */
 const CHECKOUT_URL = process.env.NEXT_PUBLIC_CHECKOUT_URL?.trim() || "";
 
-/** Price list in USDT (base 5 USDT per session a month; quarterly ≈ 15 % off). */
+/** Price list in USD (base 5 USD per session a month; quarterly ≈ 15 % off). Binance: same amount in USDT. */
 const PLANS: Plan[] = [
   { id: "individual", name: "Individual", sessions: 1, monthly: 5, quarterly: 13 },
   { id: "duo", name: "Dúo", sessions: 2, monthly: 9, quarterly: 23 },
@@ -79,11 +79,11 @@ export function Pricing() {
               </p>
               <p className="mt-5 font-[family-name:var(--font-display)] text-4xl font-bold text-brass tabular-nums">
                 {price}
-                <span className="ml-1 text-sm font-semibold text-brass-dim">USDT</span>
+                <span className="ml-1 text-sm font-semibold text-brass-dim">USD</span>
               </p>
               <p className="mt-1 text-sm text-mist tabular-nums">
                 {quarterly
-                  ? `ahorras ${fmt(saved)} USDT`
+                  ? `ahorras ${fmt(saved)} USD`
                   : plan.sessions === 1
                     ? "precio base"
                     : `${perSession.toLocaleString("es", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} por sesión`}

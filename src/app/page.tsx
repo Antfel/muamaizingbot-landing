@@ -142,7 +142,7 @@ const faqs = [
   },
   {
     q: "¿Necesito una licencia?",
-    a: "Sí. La app pide una clave al iniciar. Cada licencia admite un número de sesiones a la vez según tu plan (desde 5 USDT al mes, ver Precios). Pídela por WhatsApp con el botón verde.",
+    a: "Sí. La app pide una clave al iniciar. Cada licencia admite un número de sesiones a la vez según tu plan (desde 5 USD al mes, ver Precios). Pídela por WhatsApp con el botón verde.",
   },
   {
     q: "¿Cómo actualizo?",
@@ -348,7 +348,7 @@ export default async function HomePage() {
               Más cuentas, menos por sesión
             </h2>
             <p className="mt-4 max-w-2xl text-mist md:text-lg">
-              Cada sesión es un dispositivo o emulador con el bot corriendo. Precio base: 5 USDT por sesión al mes, y baja mientras más sesiones tengas.
+              Cada sesión es un dispositivo o emulador con el bot corriendo. Precio base: 5 USD por sesión al mes, y baja mientras más sesiones tengas.
             </p>
           </Reveal>
           <Reveal delay={100} className="mt-10">
@@ -362,7 +362,7 @@ export default async function HomePage() {
                 </h3>
                 <p className="mt-2 text-sm text-mist">
                   {process.env.NEXT_PUBLIC_CHECKOUT_URL
-                    ? "Con PayPal (cuenta o tarjeta) la clave aparece al instante al pagar. En USDT con Binance Pay, escríbenos por WhatsApp y te pasamos el ID."
+                    ? "Con PayPal (cuenta o tarjeta) la clave aparece al instante al pagar. Con Binance Pay pagas el mismo monto en USDT: escríbenos por WhatsApp y te pasamos el ID."
                     : "En USDT con Binance Pay. Escríbenos por WhatsApp y te pasamos el ID para pagar; tu licencia se activa al confirmar."}
                 </p>
               </div>
