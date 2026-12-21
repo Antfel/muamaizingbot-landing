@@ -9,7 +9,7 @@ import { getLatestRelease } from "@/lib/release";
 
 export const revalidate = 600;
 
-const facts = ["Sin root", "Android 9 o superior", "BlueStacks y teléfonos", "Español · English · Português"];
+const facts = ["Sin root", "Android 9 o superior", "BlueStacks y teléfonos", "Control desde la web", "Español · English · Português"];
 
 type Feature = { title: string; text: string; icon: ReactNode };
 
@@ -41,6 +41,16 @@ const features: Feature[] = [
     icon: icon(<><path d="M12 3l2.6 5.6L20 9.5l-4 4 1 5.8L12 16.6 7 19.3l1-5.8-4-4 5.4-.9Z" /></>),
   },
   {
+    title: "Eventos del día",
+    text: "Devil Square, Blood Castle, Chaos Castle, Gadd Trial, Guild Master, Kundun, Warrior Quest y Mysticland, cada uno a su hora.",
+    icon: icon(<><rect x="4" y="5" width="16" height="15" rx="1.5" /><path d="M4 10h16M9 3v4M15 3v4" /><path d="m9.5 15 1.8 1.8 3.5-3.6" /></>),
+  },
+  {
+    title: "Salvage con tus reglas",
+    text: "Antes de reciclar rompe lo que no te sirve: eliges por tipo, opciones excelentes, nivel o tier. Lo que vale, lo guarda.",
+    icon: icon(<><path d="m14 4 6 6-9 9H5v-6Z" /><path d="m11 7 6 6" /><path d="M4 21h16" /></>),
+  },
+  {
     title: "Compra pociones",
     text: "Nota cuando se acaban, compra en la tienda y regresa a lo que estaba haciendo.",
     icon: icon(<><path d="M9 3h6" /><path d="M10 3v5L5.5 16a3 3 0 0 0 2.6 4.5h7.8a3 3 0 0 0 2.6-4.5L14 8V3" /><path d="M7.5 14h9" /></>),
@@ -52,13 +62,23 @@ const features: Feature[] = [
   },
   {
     title: "Inventario y mascota",
-    text: "Recicla cuando el inventario se llena y mantiene la mascota correcta para cada modo.",
+    text: "Recicla cuando la bolsa se llena y mantiene la mascota correcta para cada modo y cada evento.",
     icon: icon(<><rect x="4" y="7" width="16" height="13" rx="1.5" /><path d="M9 7V5a3 3 0 0 1 6 0v2" /></>),
   },
   {
-    title: "Te avisa por Telegram",
-    text: "Si el juego se desconecta te llega una alerta. Opcional: que intente reconectar solo.",
-    icon: icon(<><path d="M21 4 3 11l6 2 2 6 3-4 5 4Z" /><path d="m9 13 8-6" /></>),
+    title: "Manéjalo desde el celular",
+    text: "En Mi bot ves cómo va, lo pausas o lo reanudas, cambias su configuración y revisas su bolsa, estés donde estés.",
+    icon: icon(<><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></>),
+  },
+  {
+    title: "Te avisa",
+    text: "Muerte, desconexión, drops que te interesan: el aviso te llega al celular o por Telegram. Opcional: que reconecte solo.",
+    icon: icon(<><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></>),
+  },
+  {
+    title: "Lee el servidor",
+    text: "Con la VPN del juego sabe qué bosses siguen vivos, qué cayó y la hora del servidor, sin tocar el tráfico.",
+    icon: icon(<><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.3 3.6 5.2 3.6 8.5s-1.1 6.2-3.6 8.5c-2.5-2.3-3.6-5.2-3.6-8.5S9.5 5.8 12 3.5Z" /></>),
   },
 ];
 
@@ -119,7 +139,7 @@ const modes: Mode[] = [
 
 const steps = [
   { title: "Descarga e instala", text: "Baja el APK desde esta página e instálalo en tu teléfono o en BlueStacks." },
-  { title: "Activa el bot", text: "Ingresa tu licencia y da los dos permisos que pide: accesibilidad y captura de pantalla." },
+  { title: "Activa el bot", text: "Ingresa tu licencia, activa la accesibilidad y la captura de pantalla, y enciende la VPN del juego." },
   { title: "Crea tu perfil y dale Play", text: "Elige el modo, el mapa y tu spot. Abre MU y presiona Play en el botón flotante." },
 ];
 
@@ -145,8 +165,16 @@ const faqs = [
     a: "Sí. La app pide una clave al iniciar. Cada licencia admite un número de sesiones a la vez según tu plan (desde 5 USD al mes, ver Precios). Pídela por WhatsApp con el botón verde.",
   },
   {
+    q: "¿Puedo manejar el bot desde el celular?",
+    a: "Sí. Abre Mi bot (license.muamaizingbot.com/mi) y entra con tu licencia. Ves el estado, la bolsa y la bitácora, das órdenes y cambias la configuración. Agrégala a la pantalla de inicio para recibir avisos.",
+  },
+  {
+    q: "¿Para qué sirve la VPN del bot?",
+    a: "Deja que el bot lea lo que el servidor del juego envía: bosses vivos, drops, tu bolsa y la hora del servidor. Solo pasa el tráfico del juego, sin cambiarlo, y no sale de tu teléfono.",
+  },
+  {
     q: "¿Cómo actualizo?",
-    a: "Descarga la versión nueva desde aquí e instálala encima: tus perfiles se mantienen. Después vuelve a activar la accesibilidad.",
+    a: "En la app, Cuenta › Actualizar todo baja los mapas y la versión nueva. También puedes descargarla aquí e instalarla encima: tus perfiles se mantienen. Si Android apaga la accesibilidad, vuelve a activarla.",
   },
 ];
 
@@ -173,6 +201,17 @@ function DownloadButton({ size, className = "" }: { size?: number | null; classN
     </a>
   );
 }
+
+/** The customer web app (license-admin): status, orders, bag, settings and alerts for each bot. */
+const MI_BOT_URL = "https://license.muamaizingbot.com/mi";
+
+const webPoints = [
+  "Estado de cada bot: qué hace, dónde está y el botín de hoy.",
+  "Pausar, seguir, cambiar de modo o reciclar con un toque.",
+  "Tu bolsa con las opciones de cada objeto, y Salvage a mano.",
+  "La configuración del perfil, sincronizada con la app.",
+  "Bitácora de muertes, bosses, eventos y avisos al celular.",
+];
 
 /** Free trial: license-admin redirects to the Telegram bot (`?start=trial`), which sends the key. */
 const TRIAL_URL = "https://license.muamaizingbot.com/trial";
@@ -203,13 +242,14 @@ export default async function HomePage() {
           <a href="#" className="shrink-0 font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.08em] text-brass uppercase sm:text-sm sm:tracking-[0.18em]">
             MUAmaizingBot
           </a>
-          <nav className="flex items-center gap-3 text-xs tracking-wide text-mist sm:gap-5">
+          <nav className="flex items-center gap-2.5 whitespace-nowrap text-xs tracking-wide text-mist sm:gap-5">
             <a href="#que-hace" className="hidden transition hover:text-brass sm:inline">Qué hace</a>
             <a href="#modos" className="hidden transition hover:text-brass sm:inline">Modos</a>
             <a href="#precios" className="transition hover:text-brass">Precios</a>
-            <a href="/manual" className="transition hover:text-brass">Manual</a>
+            <a href="/manual" className="hidden transition hover:text-brass sm:inline">Manual</a>
             <a href="#preguntas" className="hidden transition hover:text-brass md:inline">Preguntas</a>
             <SocialLinks className="hidden sm:flex" iconClassName="h-4 w-4" />
+            <a href={MI_BOT_URL} className="transition hover:text-brass">Mi bot</a>
             <a href="#descargar" className="border border-brass/70 px-2.5 py-1.5 sm:px-3 text-brass transition hover:bg-brass hover:text-ink">
               Descargar
             </a>
@@ -240,7 +280,7 @@ export default async function HomePage() {
             Tu personaje sigue avanzando, aunque no estés jugando.
           </h1>
           <p className="animate-rise-delay-2 mt-6 max-w-xl text-base leading-relaxed text-mist md:text-lg">
-            MUAmaizingBot juega por ti: farmea, caza bosses, reparte buffs y se recupera solo cuando algo sale mal.
+            MUAmaizingBot juega por ti: farmea, caza bosses, entra a los eventos, reparte buffs y se recupera solo cuando algo sale mal. Y lo manejas desde tu celular.
           </p>
           <div className="animate-rise-delay-2 mt-9 flex flex-wrap items-center gap-4">
             <DownloadButton size={release?.sizeMb.arm64} />
@@ -305,6 +345,43 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={100} className="mt-10">
             <ModeTabs modes={modes} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Web app */}
+      <section id="mi-bot" className="scroll-mt-20 border-t border-[var(--line)] px-5 py-20 md:px-10 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[1fr_300px] md:items-center">
+          <Reveal>
+            <Kicker>Mi bot</Kicker>
+            <h2 className="mt-3 max-w-xl font-[family-name:var(--font-display)] text-3xl font-semibold text-white md:text-4xl">
+              Tu bot en el bolsillo
+            </h2>
+            <p className="mt-4 max-w-xl text-mist md:text-lg">
+              Desde el celular o la computadora, sin instalar nada. Entras con tu licencia y ves todos tus bots.
+            </p>
+            <ul className="mt-8 space-y-3">
+              {webPoints.map((p) => (
+                <li key={p} className="flex gap-3 text-fog/90">
+                  <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-emerald" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={MI_BOT_URL}
+              className="mt-9 inline-flex items-center gap-3 border border-brass/70 px-6 py-3.5 font-[family-name:var(--font-display)] text-sm font-semibold tracking-wide text-brass transition hover:bg-brass hover:text-ink"
+            >
+              Abrir Mi bot →
+            </a>
+            <p className="mt-4 max-w-xl text-sm text-mist/80">
+              En el celular, agrégala a la pantalla de inicio para usarla como una app y recibir avisos.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="mx-auto w-full max-w-[300px]">
+            <div className="relative aspect-[9/19.5] overflow-hidden rounded-[2rem] border border-[var(--line)] bg-ink-soft shadow-[0_30px_80px_rgba(0,0,0,0.45)]">
+              <Image src="/screens/mi-bot.jpg" alt="Mi bot en el celular: estado del bot, botín de hoy y órdenes" fill className="object-cover object-top" sizes="300px" />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -457,6 +534,7 @@ export default async function HomePage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-3 text-sm text-mist/70 md:flex-row md:items-center md:justify-between">
           <p className="font-[family-name:var(--font-display)] tracking-wide text-brass/80">MUAmaizingBot</p>
           <a href="/manual" className="transition hover:text-brass">Manual de usuario</a>
+          <a href={MI_BOT_URL} className="transition hover:text-brass">Mi bot</a>
           <SocialLinks />
           <p>www.muamaizingbot.com · No afiliado a Webzen ni a los desarrolladores de MU</p>
         </div>

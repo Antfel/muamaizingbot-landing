@@ -73,3 +73,21 @@ export function Option({ name, children }: { name: string; children: ReactNode }
 export function B({ children }: { children: ReactNode }) {
   return <strong className="font-semibold text-white">{children}</strong>;
 }
+
+/** Phone screenshots (portrait) side by side, each with its own caption. */
+export function Phones({ shots }: { shots: { src: string; alt: string; caption: string }[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      {shots.map((s) => (
+        <figure key={s.src} className="overflow-hidden border border-[var(--line)] bg-ink-soft">
+          <a href={s.src} target="_blank" rel="noopener noreferrer" className="block" aria-label={`Ver ${s.alt} en grande`}>
+            <div className="relative aspect-[390/844] w-full">
+              <Image src={s.src} alt={s.alt} fill sizes="(max-width: 640px) 50vw, 250px" className="object-cover object-top" />
+            </div>
+          </a>
+          <figcaption className="border-t border-[var(--line)] px-3 py-2 text-xs leading-snug text-mist">{s.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}

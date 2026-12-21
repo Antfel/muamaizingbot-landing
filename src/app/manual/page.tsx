@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { B, Chapter, Option, Pair, Shot, Steps, Tip } from "@/components/manual";
+import { B, Chapter, Option, Pair, Phones, Shot, Steps, Tip } from "@/components/manual";
 import { WhatsAppFloat, WhatsAppLink } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Manual de usuario",
-  description: "Guía paso a paso de MUAmaizingBot: instalar, activar, crear tu perfil, marcar tu spot y elegir el modo de juego.",
+  description: "Guía paso a paso de MUAmaizingBot: instalar, activar, crear tu perfil, marcar tu spot, eventos, Salvage y Mi bot en la web.",
 };
 
 const toc = [
@@ -15,20 +15,26 @@ const toc = [
   { id: "spot", label: "Marcar tu spot" },
   { id: "modos", label: "Elegir el modo" },
   { id: "mantenimiento", label: "Pociones, buff y pets" },
+  { id: "salvage", label: "Salvage" },
+  { id: "eventos", label: "Eventos del juego" },
   { id: "avanzado", label: "Opciones avanzadas" },
   { id: "jugar", label: "Darle Play" },
-  { id: "sistema", label: "Idioma y Telegram" },
+  { id: "web", label: "Mi bot en la web" },
+  { id: "sistema", label: "Alertas, ajustes y cuenta" },
   { id: "problemas", label: "Si algo falla" },
 ];
 
 const problems: [string, string][] = [
   ["Play no hace nada", "Revisa en Inicio que Accesibilidad diga «Conectado» y Captura diga «Activa». Si no, actívalos de nuevo."],
-  ["«Sin sesión activa» o licencia inválida", "Ve a Licencia, pega tu clave y toca Guardar. Si usas la licencia en otro dispositivo, detén el bot allí primero."],
+  ["«Sin sesión activa» o licencia inválida", "Ve a Cuenta › Avanzado › Cambiar licencia y pega tu clave. Si usas la licencia en otro dispositivo, detén el bot allí primero."],
   ["«Configurá el farm spot»", "Tu perfil no tiene punto. Ve a Perfiles › tu perfil › Lugares › Farm spot y márcalo en el mapa."],
   ["«Agregá al menos un mapa de bosses»", "En Lugares › Farm Bosses agrega uno o más mapas a tu ruta."],
   ["El personaje llega al spot pero no farmea", "Espera unos segundos: el bot activa Auto cuando confirma que llegó. Si no, revisa que el spot esté dentro del mapa caminable."],
-  ["Se desconectó el juego", "El bot se pausa y te avisa por Telegram. Si activaste «Reconectar» en Avanzado, intentará volver solo."],
-  ["Después de actualizar la app no funciona", "Android apaga la accesibilidad en cada actualización. Vuelve a activarla y da permiso de captura otra vez."],
+  ["Se desconectó el juego", "El bot se pausa y te avisa (en Mi bot y por Telegram). Si activaste «Reconectar» en Avanzado, intentará volver solo."],
+  ["La bolsa se llenó y no rompió nada", "Salvage espera tu OK la primera vez, y también cuando subes el tier de «Romper todo». Apruébalo en la app o en Mi bot › Bolsa › Romper."],
+  ["Mi bot no muestra mi bot", "El bot tiene que estar abierto con tu licencia. Para las órdenes, la bolsa y la configuración necesitas la versión 1.3.1-rc61 o más nueva."],
+  ["No me llegan avisos al celular", "En iPhone, abre Mi bot desde el ícono de la pantalla de inicio (no desde Safari) y permite las notificaciones en Avisos."],
+  ["Después de actualizar la app no funciona", "Android puede apagar la accesibilidad al actualizar. Vuelve a activarla y da permiso de captura otra vez."],
   ["Algo raro que no está aquí", "Toca «Reportar» en el panel flotante: nos llega una captura y lo que estaba haciendo el bot."],
 ];
 
@@ -40,8 +46,9 @@ export default function ManualPage() {
           <Link href="/" className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-brass uppercase">
             MUAmaizingBot
           </Link>
-          <nav className="flex items-center gap-5 text-xs tracking-wide text-mist">
+          <nav className="flex items-center gap-4 whitespace-nowrap text-xs tracking-wide text-mist sm:gap-5">
             <Link href="/" className="transition hover:text-brass">Inicio</Link>
+            <a href="https://license.muamaizingbot.com/mi" className="transition hover:text-brass">Mi bot</a>
             <Link href="/#descargar" className="border border-brass/70 px-3 py-1.5 text-brass transition hover:bg-brass hover:text-ink">
               Descargar
             </Link>
@@ -85,17 +92,18 @@ export default function ManualPage() {
               <Tip>En BlueStacks configura la pantalla en <B>1280×720</B> y <B>240 DPI</B> (Ajustes › Pantalla). Es la resolución con la que el bot trabaja mejor.</Tip>
             </Chapter>
 
-            <Chapter id="activar" n={2} title="Activar el bot" intro="Antes del primer uso el bot necesita tu licencia y dos permisos de Android.">
-              <Shot src="/manual/licencia.jpg" alt="Pantalla de Licencia" caption="Menú ☰ › Licencia. Pega tu clave y toca Guardar." />
+            <Chapter id="activar" n={2} title="Activar el bot" intro="Antes del primer uso el bot necesita tu licencia, dos permisos de Android y la VPN del juego.">
+              <Shot src="/manual/licencia.jpg" alt="Pantalla Cuenta" caption="Menú ☰ › Cuenta: el estado de tu licencia, tus versiones y Actualizar todo." />
               <Steps
                 items={[
-                  <>Abre el menú <B>☰</B> › <B>Licencia</B>, pega tu clave y toca <B>Guardar</B>.</>,
+                  <>Abre el menú <B>☰</B> › <B>Cuenta</B> › <B>Avanzado</B> › <B>Cambiar licencia</B>, pega tu clave y guárdala.</>,
                   <>Vuelve a <B>Inicio</B>. Activa la <B>Accesibilidad</B>: es lo que permite al bot tocar la pantalla del juego.</>,
                   <>Toca <B>Iniciar captura</B> y acepta: así el bot puede ver el juego.</>,
+                  <>Toca <B>Iniciar VPN</B> y acepta. Solo pasa el tráfico del juego, sin cambios: con ella el bot sabe qué bosses siguen vivos, qué cayó, qué hay en tu bolsa y la hora del servidor.</>,
                   <>Toca <B>Mostrar overlay</B> para tener el panel flotante encima del juego.</>,
                 ]}
               />
-              <Shot src="/manual/inicio.jpg" alt="Pantalla de Inicio" caption="Inicio: cuando todo está listo verás Accesibilidad «Conectado», Captura «Activa» y Overlay «Activo»." />
+              <Shot src="/manual/inicio.jpg" alt="Pantalla de Inicio" caption="Inicio: el estado del bot, los interruptores de cada servicio y tu perfil activo." />
               <Tip tone="warn">
                 En Android 13 o superior, si no te deja activar la accesibilidad: Ajustes › Apps › MUAmaizingBot › menú <B>⋮</B> › <B>Permitir configuración restringida</B>. Luego actívala de nuevo.
               </Tip>
@@ -106,7 +114,7 @@ export default function ManualPage() {
               <Shot src="/manual/perfiles.jpg" alt="Lista de perfiles" caption="Menú ☰ › Perfiles. El perfil con la etiqueta ACTIVO es el que usa Play." />
               <Steps
                 items={[
-                  <>Ve a <B>Perfiles</B> y toca <B>Crear con asistente</B>.</>,
+                  <>Ve a <B>Perfiles</B> y toca <B>Crear con asistente</B>. Tocar un perfil lo deja activo; el lápiz lo abre para editarlo.</>,
                   <>Escribe un nombre y elige el estilo de juego (lo explicamos en el paso 5).</>,
                   <>Toca <B>Siguiente</B> y sigue los 5 pasos del asistente. Al final toca <B>Empezar</B>.</>,
                 ]}
@@ -114,14 +122,15 @@ export default function ManualPage() {
               <Shot src="/manual/asistente-estilo.jpg" alt="Asistente, paso 1" caption="Asistente, paso 1: nombre y estilo." />
               <Shot src="/manual/asistente-lugares.jpg" alt="Asistente, paso 2" caption="Paso 2: marca tu spot. El asistente no te deja seguir hasta que el punto esté puesto." />
               <p className="text-mist">
-                Para cambiar algo después, toca tu perfil en la lista. El editor tiene cuatro secciones a la izquierda:
-                <B> Estilo</B>, <B>Lugares</B>, <B>Mantenimiento</B> y <B>Avanzado</B>. Los cambios se guardan solos.
+                Para cambiar algo después, toca el lápiz de tu perfil. El editor tiene cinco secciones:
+                <B> Estilo</B>, <B>Lugares</B>, <B>Mantenimiento</B>, <B>Eventos del juego</B> y <B>Avanzado</B>. Los cambios se guardan solos,
+                y también puedes hacerlos desde <B>Mi bot</B> en la web (paso 11).
               </p>
               <Shot src="/manual/editor-estilo.jpg" alt="Editor de perfil, sección Estilo" caption="Editor del perfil. Arriba ves un resumen: programación, spot y mapas de bosses." />
             </Chapter>
 
             <Chapter id="spot" n={4} title="Marcar tu spot en el mapa" intro="Es el lugar al que el bot lleva a tu personaje a farmear. Se marca tocando el mapa del juego, igual que en MU.">
-              <Shot src="/manual/editor-lugares.jpg" alt="Sección Lugares" caption="Lugares: farm spot, mapas de bosses, zona del elfo y salida tras el buff." />
+              <Shot src="/manual/editor-lugares.jpg" alt="Sección Lugares" caption="Lugares: farm spot, mapas de bosses, zona de la elfa y salida tras el buff." />
               <Steps
                 items={[
                   <>En tu perfil abre <B>Lugares</B> › <B>Farm spot</B>.</>,
@@ -133,7 +142,7 @@ export default function ManualPage() {
               />
               <Pair>
                 <Shot src="/manual/spot-opciones.jpg" alt="Opciones del farm spot" caption="Mascota de farm y botón para editar el punto." />
-                <Shot src="/manual/spot-mapa.jpg" alt="Selector de punto en el mapa" caption="El círculo verde es tu spot. Abajo: la coordenada (x: 216 y: 39)." />
+                <Shot src="/manual/spot-mapa.jpg" alt="Selector de punto en el mapa" caption="El mapa del juego con sus bosses. El círculo verde es tu spot; arriba, sugerencias para tu nivel." />
               </Pair>
               <Tip>Usa <B>+</B> y <B>−</B> para acercar el mapa y ser más preciso. Si sabes la coordenada, puedes escribirla arriba en Coord X y Coord Y.</Tip>
               <p className="text-mist">La zona del elfo, la salida tras el buff y el puesto de guerra se marcan igual.</p>
@@ -156,7 +165,13 @@ export default function ManualPage() {
                   <>Activa <B>Incluir golden mobs</B> si también quieres que cace los dorados.</>,
                 ]}
               />
-              <Shot src="/manual/bosses-ruta.jpg" alt="Ruta de bosses" caption="Tu ruta a la izquierda, mapas disponibles a la derecha." />
+              <Shot src="/manual/bosses-ruta.jpg" alt="Ruta de bosses" caption="Tu ruta a la izquierda, mapas para agregar a la derecha." />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Caza inteligente">Con la VPN el bot sabe cuándo revive cada boss. Si todos están muertos, farmea en tu spot y vuelve un poco antes del respawn.</Option>
+                <Option name="Bosses disputados">Si te matan peleando un boss, lo deja 10 minutos y sigue con el siguiente.</Option>
+                <Option name="Recojo de drops">Sin privilege card espera a que Auto recoja lo que cayó antes de irse. Con la tarjeta sigue de inmediato.</Option>
+                <Option name="Bosses de evento">Red Dragon, Golden Red Dragon y Pumpkin Jack aparecen marcados en el mapa cuando llegan.</Option>
+              </div>
 
               <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">Alternar farm y bosses</h3>
               <p className="text-mist">Con el estilo <B>Farm ↔ Bosses</B>, en <B>Programación</B> eliges:</p>
@@ -175,32 +190,83 @@ export default function ManualPage() {
             <Chapter id="mantenimiento" n={6} title="Pociones, buff y mascotas" intro="Así el bot cuida a tu personaje sin que estés mirando.">
               <Pair>
                 <Shot src="/manual/mantenimiento.jpg" alt="Mantenimiento: pociones y buff" caption="Pociones y búsqueda del buff de elfa." />
-                <Shot src="/manual/mantenimiento-sellos.jpg" alt="Mantenimiento: mascotas y sellos" caption="Mascotas y Random Teleport Seal." />
+                <Shot src="/manual/mantenimiento-sellos.jpg" alt="Mantenimiento: mascotas y movimiento" caption="Mascota de cada modo y Random Teleport Seal." />
               </Pair>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Option name="Config Pociones">Cuando se acaban, compra la cantidad de stacks de HP y MP que indiques y vuelve.</Option>
+                <Option name="Config Pociones">Cuando se acaban, compra la cantidad de stacks de HP y MP que indiques y vuelve. Si falta zen, puede comprarlo con MU Coin.</Option>
                 <Option name="Buscar elf buff">Si se acaba el buff, va a la zona del elfo (en Lugares), lo recibe y regresa.</Option>
                 <Option name="Pet (Farm) / Pet (Bosses)">La mascota de cada modo. Si falta, la equipa o la compra.</Option>
                 <Option name="Random Teleport Seal">Usa sellos para acortar caminatas largas hacia el spot. Puedes limitar cuántos usa por viaje.</Option>
+                <Option name="Bolsa">El inventario lleno se recicla solo. Antes, si lo activas, Salvage rompe lo que no te sirve (paso 7).</Option>
               </div>
-              <Tip>El inventario lleno se recicla solo y, si el personaje muere, revive y vuelve. No necesitas activarlo.</Tip>
+              <Tip>Si el personaje muere, revive y vuelve a su lugar: el spot, el boss o el puesto. No necesitas activarlo.</Tip>
             </Chapter>
 
-            <Chapter id="avanzado" n={7} title="Opciones avanzadas" intro="No son necesarias para empezar, pero te dan más control.">
+            <Chapter id="salvage" n={7} title="Salvage: romper lo que no sirve" intro="Salvage rompe objetos de la bolsa y te devuelve materiales y oro. El bot lo hace solo, con tus reglas, justo antes de reciclar.">
+              <Steps
+                items={[
+                  <>En tu perfil abre <B>Mantenimiento</B> › <B>Bolsa</B> › <B>Salvage</B>.</>,
+                  <>Activa <B>Romper cuando la bolsa se llena</B> y elige con cuántos <B>espacios libres</B> empieza (mínimo 24: con menos, el bot ya recicla).</>,
+                  <>En <B>Qué se rompe</B> toca cada tipo y elige su regla. En armas y armaduras marcas las opciones excelentes que no te sirven y el tier máximo.</>,
+                  <>La primera vez el bot te muestra la lista y espera tu <B>Aprobar</B>, en la app o en Mi bot. Después lo hace solo y te avisa.</>,
+                ]}
+              />
+              <Pair>
+                <Shot src="/manual/salvage.jpg" alt="Salvage en la app" caption="Mantenimiento › Bolsa › Salvage: cuándo rompe y el tier de «Romper todo»." />
+                <Shot src="/manual/salvage-regla.jpg" alt="Regla de un tipo" caption="La regla de cada tipo: marca las opciones excelentes que no te sirven." />
+              </Pair>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Todas están marcadas">Rompe la pieza solo si todas sus opciones excelentes son de las que marcaste. Si tiene una que te sirve, la guarda.</Option>
+                <Option name="Alguna está marcada">Basta una opción marcada para romperla, aunque tenga otras buenas.</Option>
+                <Option name="Romper todo hasta un tier">Rompe todo el equipo hasta el tier que elijas, sin mirar opciones. Al subirlo vuelve a pedir tu OK.</Option>
+                <Option name="Qué se conserva siempre">Piezas con muchas opciones excelentes o mejoradas desde el nivel que elijas, y siempre lo bloqueado, lo equipado, las alas y las frutas.</Option>
+              </div>
+              <p className="text-mist">
+                También hay reglas para fluoritas (por elemento y nivel), piedras de suerte, cuarzos, Rosy Signet, piezas Rosy, Shining y Glorious, y pases Super de evento.
+                Cada tipo te dice qué devuelve al romperlo.
+              </p>
+              <Phones
+                shots={[
+                  { src: "/manual/web-romper.jpg", alt: "Romper a mano en Mi bot", caption: "Mi bot › Bolsa › Romper: eliges a mano qué romper." },
+                  { src: "/manual/web-romper-auto.jpg", alt: "Salvage automático en Mi bot", caption: "Automático: las mismas reglas que en la app." },
+                  { src: "/manual/web-bolsa.jpg", alt: "Bolsa en Mi bot", caption: "La bolsa, con las opciones de cada objeto." },
+                ]}
+              />
+              <Tip>Desde Mi bot también puedes romper a mano: tocas los objetos, revisas sus opciones y envías la orden. El bot la cumple en el próximo momento seguro.</Tip>
+            </Chapter>
+
+            <Chapter id="eventos" n={8} title="Eventos del juego" intro="En la sección Eventos del juego del perfil activas los que quieres que juegue. Cada uno tiene su hora de inicio, su mascota, sus pociones y su forma de pelear.">
+              <Shot src="/manual/eventos.jpg" alt="Eventos del juego" caption="Eventos del juego: el interruptor de cada evento y la prioridad cuando chocan. Toca un evento para ver sus opciones." />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Devil Square y Blood Castle">Horas pares e impares. Prepara mascota, pociones y un buff nuevo de elfa, entra y vuelve a lo suyo.</Option>
+                <Option name="Chaos Castle">Martes 20:00.</Option>
+                <Option name="Guild Master">11:30 y 19:30, si tienes gremio. Sube los pisos y puede pujar en la subasta del gremio.</Option>
+                <Option name="Kundun Invasion">12:00 y 19:00. Pelea a rango o melee y se defiende si un jugador lo caza.</Option>
+                <Option name="Warrior Quest">Una vez al día, con los refrescos que elijas.</Option>
+                <Option name="Mysticland Boss">Cuatro al día.</Option>
+                <Option name="Gadd Trial">Sus entradas diarias, y si quieres, entradas extra con Gadd Emblems.</Option>
+              </div>
+              <p className="text-mist">
+                Las horas se muestran en la hora de tu teléfono. Si dos eventos chocan, en <B>Prioridad de eventos</B> eliges cuál va primero.
+                Al terminar, el bot vuelve a tu spot o a tu ruta de bosses.
+              </p>
+            </Chapter>
+
+            <Chapter id="avanzado" n={9} title="Opciones avanzadas" intro="No son necesarias para empezar, pero te dan más control.">
               <Pair>
                 <Shot src="/manual/avanzado.jpg" alt="Avanzado: modo PK" caption="Modo PK y poderes." />
-                <Shot src="/manual/avanzado-2.jpg" alt="Avanzado: más opciones" caption="Reconexión, Devil Square y bosses." />
+                <Shot src="/manual/avanzado-2.jpg" alt="Avanzado: más opciones" caption="Reconexión y bosses." />
               </Pair>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Option name="Modo PK">Peace no ataca a otros jugadores. Team, Union o All se defienden si alguien se acerca a tu spot.</Option>
                 <Option name="Poderes en pelea">Elige qué tecla (1 a 7) usar, cada cuánto y en qué momento: farmeando, contra un boss o defendiéndote.</Option>
                 <Option name="Reconectar si el juego se desconecta">Vuelve a entrar al juego solo y sigue con el modo.</Option>
-                <Option name="Devil Square">Entra al evento en su horario y vuelve a lo que estaba haciendo.</Option>
                 <Option name="Al morir en un boss">Qué evitar por 10 minutos si te matan peleando: nada, ese boss o todo el wire.</Option>
+                <Option name="MU Coin">Si te quedas sin zen para pociones, compra el paquete de zen en la tienda MU Coin.</Option>
               </div>
             </Chapter>
 
-            <Chapter id="jugar" n={8} title="Darle Play" intro="Abre MU, entra con tu personaje y usa el panel flotante.">
+            <Chapter id="jugar" n={10} title="Darle Play" intro="Abre MU, entra con tu personaje y usa el panel flotante.">
               <Shot src="/manual/overlay.jpg" alt="Panel flotante del bot sobre el juego" caption="Toca el botón MU para abrir el panel. Abajo: Play, Pausa y Stop." />
               <Steps
                 items={[
@@ -210,24 +276,50 @@ export default function ManualPage() {
                   <>Si ves algo raro, toca <B>Reportar</B>: nos llega una captura para revisarlo.</>,
                 ]}
               />
-              <Tip>Puedes cambiar de modo rápido desde el panel con <B>Farm</B>, <B>Elf</B> y <B>Boss</B>.</Tip>
+              <Tip>Plegado, el panel es una pestaña en el borde con un aro de color: verde corriendo, naranja en pausa, rojo con error. Si el bot necesita tocar donde está, se aparta solo.</Tip>
             </Chapter>
 
-            <Chapter id="sistema" n={9} title="Idioma, alertas y velocidad" intro="Menú ☰ › Sistema.">
+            <Chapter id="web" n={11} title="Mi bot en la web" intro="Maneja tus bots desde el celular o la computadora, sin instalar nada. Necesitas la versión 1.3.1-rc61 o más nueva.">
+              <Steps
+                items={[
+                  <>Abre <a href="https://license.muamaizingbot.com/mi" className="text-brass underline underline-offset-4">license.muamaizingbot.com/mi</a> y entra con tu licencia.</>,
+                  <>En el celular, agrégala a la pantalla de inicio (Safari: Compartir › <B>Agregar a pantalla de inicio</B>; Chrome: menú › <B>Instalar app</B>). Así se abre como una app.</>,
+                  <>En <B>Ajustes</B> › <B>Avisos</B> permite las notificaciones y elige de qué quieres enterarte.</>,
+                ]}
+              />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Vigía">Qué hace cada bot ahora, el botín de hoy y botones para pausar, seguir, reciclar o cambiar de modo. Con varios bots, puedes pausarlos todos a la vez.</Option>
+                <Option name="Mundo">Los bosses del mapa donde está, vivos o muertos, y los eventos que va a jugar hoy.</Option>
+                <Option name="Bolsa">Todo lo que tiene, con las opciones de cada objeto, lo nuevo de hoy y Romper (Salvage).</Option>
+                <Option name="Ajustes">El perfil completo: estilo, mantenimiento, eventos y avanzado. Se sincroniza con la app: gana el último cambio guardado.</Option>
+              </div>
+              <Phones
+                shots={[
+                  { src: "/manual/web-vigia.jpg", alt: "Vigía", caption: "Vigía: estado, órdenes y botín de hoy." },
+                  { src: "/manual/web-mundo.jpg", alt: "Mundo", caption: "Mundo: bosses vivos del mapa." },
+                  { src: "/manual/web-ajustes.jpg", alt: "Ajustes", caption: "Ajustes: el perfil, igual que en la app." },
+                ]}
+              />
+              <Shot src="/manual/web-bitacora.jpg" alt="Bitácora" caption="Bitácora: jefes, muertes, eventos, reciclajes, Salvage y tus órdenes de los últimos 14 días." />
+              <Tip>Las órdenes llegan al bot en segundos y las cumple en un momento seguro: nunca en medio de una pelea con un boss. Los permisos de Android y la VPN se encienden en el teléfono, no desde la web.</Tip>
+            </Chapter>
+
+            <Chapter id="sistema" n={12} title="Alertas, ajustes y cuenta" intro="Menú ☰ › Alertas, Ajustes y Cuenta.">
               <Pair>
-                <Shot src="/manual/sistema.jpg" alt="Sistema: idioma y alertas" caption="Idioma de la app y alertas de Telegram." />
-                <Shot src="/manual/sistema-telegram.jpg" alt="Sistema: Chat ID y velocidad" caption="Chat ID de Telegram y velocidad del bot." />
+                <Shot src="/manual/sistema.jpg" alt="Alertas" caption="Alertas: vincula Telegram con un toque." />
+                <Shot src="/manual/sistema-telegram.jpg" alt="Qué avisa" caption="Elige de qué quieres enterarte." />
               </Pair>
               <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">Recibir alertas en Telegram</h3>
               <Steps
                 items={[
-                  <>En Telegram abre <B>@MuAmaizingAlertBot</B> y toca <B>Start</B>.</>,
-                  <>El bot te responde con tu <B>Chat ID</B>. Cópialo.</>,
-                  <>Pégalo en Sistema, toca <B>Guardar Chat ID</B> y luego <B>Probar Telegram</B>.</>,
+                  <>En <B>Alertas</B> toca <B>Vincular Telegram</B>: se abre el chat del bot.</>,
+                  <>En Telegram toca <B>Start</B> (Iniciar).</>,
+                  <>Vuelve a la app: queda vinculado solo y los avisos te llegan a ese chat.</>,
                 ]}
               />
               <p className="text-mist">
-                <B>Velocidad</B>: Normal espera un poco más al cargar pantallas; Rápido es más ágil. Si tu teléfono es lento, usa Normal.
+                En <B>Alertas</B> también eliges qué <B>drops</B> te avisan. En <B>Ajustes</B> cambias el idioma de la app y el <B>tamaño del overlay</B>.
+                En <B>Cuenta</B> ves tu licencia y <B>Actualizar todo</B> baja los mapas nuevos y la última versión de la app.
               </p>
             </Chapter>
 
