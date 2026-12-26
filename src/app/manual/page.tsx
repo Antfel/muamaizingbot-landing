@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { B, Chapter, Option, Pair, Phones, Shot, Steps, Tip } from "@/components/manual";
+import { B, Beta, Chapter, Option, Pair, Phones, Shot, Steps, Tip } from "@/components/manual";
 import { WhatsAppFloat, WhatsAppLink } from "@/components/WhatsAppButton";
 
 export const metadata: Metadata = {
   title: "Manual de usuario",
-  description: "Guía paso a paso de MUAmaizingBot: instalar, activar, crear tu perfil, marcar tu spot, eventos, Salvage y Mi bot en la web.",
+  description: "Guía paso a paso de MUAmaizingBot: instalar, activar, crear tu perfil, marcar tu spot, eventos, 3V3, Salvage y Mi bot en la web.",
 };
 
 const toc = [
@@ -34,6 +34,7 @@ const problems: [string, string][] = [
   ["La bolsa se llenó y no rompió nada", "Salvage espera tu OK la primera vez, y también cuando subes el tier de «Romper todo». Apruébalo en la app o en Mi bot › Bolsa › Romper."],
   ["Mi bot no muestra mi bot", "El bot tiene que estar abierto con tu licencia. Para las órdenes, la bolsa y la configuración necesitas la versión 1.3.1-rc61 o más nueva."],
   ["No me llegan avisos al celular", "En iPhone, abre Mi bot desde el ícono de la pantalla de inicio (no desde Safari) y permite las notificaciones en Avisos."],
+  ["El bot no entra al 3V3", "Necesita nivel 200, la VPN encendida, intentos disponibles y estar dentro del horario. Deja de hacer cola 10 minutos antes del cierre, y si tienes un castigo por quedarte quieto, espera a que termine."],
   ["Después de actualizar la app no funciona", "Android puede apagar la accesibilidad al actualizar. Vuelve a activarla y da permiso de captura otra vez."],
   ["Algo raro que no está aquí", "Toca «Reportar» en el panel flotante: nos llega una captura y lo que estaba haciendo el bot."],
 ];
@@ -43,7 +44,7 @@ export default function ManualPage() {
     <main className="bg-ink text-fog">
       <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-ink/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-10">
-          <Link href="/" className="font-[family-name:var(--font-display)] text-sm font-semibold tracking-[0.18em] text-brass uppercase">
+          <Link href="/" className="font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.08em] text-brass uppercase sm:text-sm sm:tracking-[0.18em]">
             MUAmaizingBot
           </Link>
           <nav className="flex items-center gap-4 whitespace-nowrap text-xs tracking-wide text-mist sm:gap-5">
@@ -240,16 +241,61 @@ export default function ManualPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <Option name="Devil Square y Blood Castle">Horas pares e impares. Prepara mascota, pociones y un buff nuevo de elfa, entra y vuelve a lo suyo.</Option>
                 <Option name="Chaos Castle">Martes 20:00.</Option>
-                <Option name="Guild Master">11:30 y 19:30, si tienes gremio. Sube los pisos y puede pujar en la subasta del gremio.</Option>
+                <Option name="Guild Master">11:30 y 19:30, si tienes gremio. Sube los pisos y, si activas la subasta del gremio y le pones reglas, compra ahí con tus MU coins.</Option>
                 <Option name="Kundun Invasion">12:00 y 19:00. Pelea a rango o melee y se defiende si un jugador lo caza.</Option>
-                <Option name="Warrior Quest">Una vez al día, con los refrescos que elijas.</Option>
-                <Option name="Mysticland Boss">Cuatro al día.</Option>
+                <Option name="Warrior Quest">Una vez al día, con los refrescos que elijas. Si otro jugador te ataca, se defiende.</Option>
+                <Option name="Mysticland Boss">Cuatro al día, en el piso más alto para tu nivel. También se defiende de otros jugadores.</Option>
                 <Option name="Gadd Trial">Sus entradas diarias, y si quieres, entradas extra con Gadd Emblems.</Option>
+                <Option name="Cofres de Daily Goal">Abre los cofres gratis cuando llegas a sus puntos.</Option>
               </div>
               <p className="text-mist">
                 Las horas se muestran en la hora de tu teléfono. Si dos eventos chocan, en <B>Prioridad de eventos</B> eliges cuál va primero.
                 Al terminar, el bot vuelve a tu spot o a tu ruta de bosses.
               </p>
+              <Tip tone="warn">La subasta del gremio ya no tiene el modo «solo mirar»: si está encendida y con reglas, compra. Revísala antes de darle Play.</Tip>
+
+              <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">Cross-Server 3V3 <Beta /></h3>
+              <p className="text-mist">
+                De 12:00 a 14:30 y de 21:00 a 23:30, hora del servidor. El bot entra solo en Solo Mode, juega la partida y, al terminar, vuelve a tu modo.
+                Necesitas nivel 200 y la VPN encendida.
+              </p>
+              <Steps
+                items={[
+                  <>En tu perfil abre <B>Eventos del juego</B> y activa <B>Cross-Server 3V3</B>.</>,
+                  <>Tócalo para ver sus opciones: la mascota que lleva y con cuánta vida se pone a salvo.</>,
+                  <>Si tienes <B>Advent of Angel</B>, indica en qué casilla de poderes está. Si no la tienes, pon 0.</>,
+                ]}
+              />
+              <Shot src="/manual/evento-3v3.jpg" alt="Opciones de Cross-Server 3V3" caption="Cross-Server 3V3: vida baja, casilla de Advent of Angel y mascota." />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Cómo juega">Domina el centro para tomar el dragón. Con el dragón de tu lado, empuja la puerta y el cristal del rival.</Option>
+                <Option name="Cómo se cuida">Con poca vida usa Advent of Angel o busca el buff de vida. Si es de rango y le pegan, pelea alejándose.</Option>
+                <Option name="Intentos">Juega los que quepan en el horario. Cuando se acaban, espera al día siguiente. Nunca compra intentos.</Option>
+                <Option name="Lo que pone el juego">Al entrar se pierde el buff de elfa y no se puede usar la bolsa.</Option>
+              </div>
+              <Tip tone="warn">El juego castiga con 3 horas sin 3V3 a quien se queda quieto 90 segundos. Si detienes el bot en plena partida, termínala a mano.</Tip>
+
+              <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">Eventos de temporada <Beta /></h3>
+              <p className="text-mist">
+                Navidad, Halloween, Año Nuevo… El juego repite los mismos eventos con otro tema. Vienen apagados: actívalos en
+                <B> Eventos del juego</B> › <B>Eventos de temporada</B>. Nunca gastan diamantes ni dinero.
+              </p>
+              <Shot src="/manual/eventos-temporada.jpg" alt="Eventos de temporada" caption="Eventos de temporada: cada parte tiene su interruptor." />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Cobros diarios">La firma de 7 días, los dados del Monopoly, el Carnaval y los canjes que elijas, en tu orden.</Option>
+                <Option name="Mysticland de temporada">Usa 1 llave por entrada, mata a los bosses, sale y vuelve cuando reaparecen. Sin llaves no entra.</Option>
+                <Option name="Boss de temporada">12:10 y 18:30, hora del servidor. Recorre Lorencia, Devias, Noria y Dungeon 1.</Option>
+              </div>
+
+              <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">Invasión de dragones <Beta /></h3>
+              <p className="text-mist">
+                10:30, 13:30, 16:30 y 21:30, hora del servidor. El bot va a cada mapa, pelea con los dragones vivos, recoge lo que cae y vuelve a tu modo.
+              </p>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Option name="Dragones rojos">Lorencia, Devias y Noria.</Option>
+                <Option name="Dragones dorados">Divine Realm. Son más fuertes: necesitas nivel 300 y un servidor de 25 días o más.</Option>
+              </div>
+              <Tip>Si muere 2 veces, deja los dragones hasta la siguiente invasión. Los eventos de hora fija van primero.</Tip>
             </Chapter>
 
             <Chapter id="avanzado" n={9} title="Opciones avanzadas" intro="No son necesarias para empezar, pero te dan más control.">
@@ -262,6 +308,7 @@ export default function ManualPage() {
                 <Option name="Poderes en pelea">Elige qué tecla (1 a 7) usar, cada cuánto y en qué momento: farmeando, contra un boss o defendiéndote.</Option>
                 <Option name="Reconectar si el juego se desconecta">Vuelve a entrar al juego solo y sigue con el modo.</Option>
                 <Option name="Al morir en un boss">Qué evitar por 10 minutos si te matan peleando: nada, ese boss o todo el wire.</Option>
+                <Option name="Evasión inteligente (beta)">Si un jefe o dorado te ganaría peleando parado, el bot pelea alejándose. Es para personajes con más alcance que el jefe y usa la VPN.</Option>
                 <Option name="MU Coin">Si te quedas sin zen para pociones, compra el paquete de zen en la tienda MU Coin.</Option>
               </div>
             </Chapter>
@@ -292,6 +339,7 @@ export default function ManualPage() {
                 <Option name="Mundo">Los bosses del mapa donde está, vivos o muertos, y los eventos que va a jugar hoy.</Option>
                 <Option name="Bolsa">Todo lo que tiene, con las opciones de cada objeto, lo nuevo de hoy y Romper (Salvage).</Option>
                 <Option name="Ajustes">El perfil completo: estilo, mantenimiento, eventos y avanzado. Se sincroniza con la app: gana el último cambio guardado.</Option>
+                <Option name="Lugares">Cambia tu spot de farm, la zona de la elfa o el puesto de guerra tocando el mapa. Necesitas la versión 1.3.1-rc64 o más nueva.</Option>
               </div>
               <Phones
                 shots={[
@@ -321,6 +369,12 @@ export default function ManualPage() {
                 En <B>Alertas</B> también eliges qué <B>drops</B> te avisan. En <B>Ajustes</B> cambias el idioma de la app y el <B>tamaño del overlay</B>.
                 En <B>Cuenta</B> ves tu licencia y <B>Actualizar todo</B> baja los mapas nuevos y la última versión de la app.
               </p>
+              <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-white">Qué trae cada versión</h3>
+              <p className="text-mist">
+                Al abrir la app después de actualizar, una ventana te cuenta lo nuevo, lo que mejoró y lo que se corrigió. Puedes volver a verla en el menú <B>☰</B> › <B>Novedades</B>.
+                Lo que lleva la marca <Beta /> es muy reciente y tiene pocas horas de uso: si algo falla, toca <B>Reportar</B>.
+              </p>
+              <Shot src="/manual/novedades.jpg" alt="Ventana de novedades" caption="Novedades: aparece sola una vez después de cada actualización." />
             </Chapter>
 
             <section id="problemas" className="scroll-mt-24 border-t border-[var(--line)] py-14">

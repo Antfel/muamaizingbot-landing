@@ -11,7 +11,7 @@ export const revalidate = 600;
 
 const facts = ["Sin root", "Android 9 o superior", "BlueStacks y teléfonos", "Control desde la web", "Español · English · Português"];
 
-type Feature = { title: string; text: string; icon: ReactNode };
+type Feature = { title: string; text: string; icon: ReactNode; beta?: boolean };
 
 const icon = (path: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
@@ -42,8 +42,32 @@ const features: Feature[] = [
   },
   {
     title: "Eventos del día",
-    text: "Devil Square, Blood Castle, Chaos Castle, Gadd Trial, Guild Master, Kundun, Warrior Quest y Mysticland, cada uno a su hora.",
+    text: "Devil Square, Blood Castle, Chaos Castle, Gadd Trial, Guild Master, Kundun, Warrior Quest y Mysticland, cada uno a su hora. Y abre los cofres de Daily Goal.",
     icon: icon(<><rect x="4" y="5" width="16" height="15" rx="1.5" /><path d="M4 10h16M9 3v4M15 3v4" /><path d="m9.5 15 1.8 1.8 3.5-3.6" /></>),
+  },
+  {
+    title: "Cross-Server 3V3",
+    text: "Entra solo en Solo Mode, pelea por el dragón, empuja la puerta y el cristal, y al terminar vuelve a lo suyo.",
+    beta: true,
+    icon: icon(<><path d="M5 4l11 11M19 4 8 15" /><path d="m14 17 3-3M7 14l3 3" /><path d="m16 16 4 4M8 16l-4 4" /></>),
+  },
+  {
+    title: "Eventos de temporada",
+    text: "Navidad, Halloween, Año Nuevo: Mysticland y boss de temporada y los cobros gratis de cada día. Nunca gasta diamantes.",
+    beta: true,
+    icon: icon(<><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" /><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2" /></>),
+  },
+  {
+    title: "Invasión de dragones",
+    text: "Va a cada mapa de la invasión, pelea con los dragones, recoge lo que cae y vuelve a tu modo.",
+    beta: true,
+    icon: icon(<path d="M12 3c1 3.5 5.5 5.5 5.5 10.5a5.5 5.5 0 0 1-11 0C6.5 11 8 9.5 9 8c.3 1.6 1 2.5 2 3 .8-2.5 0-5.5 1-8Z" />),
+  },
+  {
+    title: "Evasión inteligente",
+    text: "Si un boss te ganaría peleando parado, pelea alejándose. Para personajes con más alcance que el boss.",
+    beta: true,
+    icon: icon(<><circle cx="7" cy="12" r="3" /><path d="M13 8.5 16.5 12 13 15.5M17.5 8.5 21 12l-3.5 3.5" /></>),
   },
   {
     title: "Salvage con tus reglas",
@@ -209,7 +233,7 @@ const webPoints = [
   "Estado de cada bot: qué hace, dónde está y el botín de hoy.",
   "Pausar, seguir, cambiar de modo o reciclar con un toque.",
   "Tu bolsa con las opciones de cada objeto, y Salvage a mano.",
-  "La configuración del perfil, sincronizada con la app.",
+  "La configuración del perfil y tus lugares en el mapa, sincronizados con la app.",
   "Bitácora de muertes, bosses, eventos y avisos al celular.",
 ];
 
@@ -325,7 +349,10 @@ export default async function HomePage() {
               <Reveal key={f.title} delay={(i % 4) * 80} className="h-full">
                 <article className="group h-full bg-ink p-6 transition hover:bg-ink-soft">
                   <div className="text-brass transition group-hover:-translate-y-0.5">{f.icon}</div>
-                  <h3 className="mt-5 font-[family-name:var(--font-display)] text-lg font-semibold text-white">{f.title}</h3>
+                  <h3 className="mt-5 font-[family-name:var(--font-display)] text-lg font-semibold text-white">
+                    {f.title}{" "}
+                    {f.beta && <span className="inline-block border border-brass/70 px-1.5 py-0.5 align-middle text-[10px] tracking-wider text-brass">BETA</span>}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-mist">{f.text}</p>
                 </article>
               </Reveal>

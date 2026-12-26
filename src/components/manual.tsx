@@ -91,3 +91,8 @@ export function Phones({ shots }: { shots: { src: string; alt: string; caption: 
     </div>
   );
 }
+
+/** New feature with few hours of real use. */
+export function Beta() {
+  return <span className="inline-block border border-brass/70 px-1.5 py-0.5 align-middle text-[10px] font-semibold tracking-wider text-brass">BETA</span>;
+}
